@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <div> #include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(int node, vector<int> graph[], vector<bool> &visited) {
+    visited[node] = true;
+    cout << node << " ";
+
+    for (int i = 0; i < graph[node].size(); i++) {
+        int next = graph[node][i];
+        if (!visited[next]) {
+            dfs(next, graph, visited);
+        }
+    }
+}
+
+int main() {
+    int n, e;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> e;
+
+    vector<int> graph[n];
+    vector<bool> visited(n, false);
+
+    cout << "Enter edges:\n";
+    for (int i = 0; i < e; i++) {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);   // remove this line for directed graph
+    }
+
+    int start;
+    cout << "Enter starting vertex: ";
+    cin >> start;
+
+    cout << "DFS Traversal: ";
+    dfs(start, graph, visited);
+
+    return 0;
+}
+</div>
+
+<br>
+
+<div>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void dfs(int node, vector<int> graph[], vector<bool> &visited) {
+    visited[node] = true;
+    cout << node << " ";
+
+    for (int i = 0; i < graph[node].size(); i++) {
+        int next = graph[node][i];
+        if (!visited[next]) {
+            dfs(next, graph, visited);
+        }
+    }
+}
+
+int main() {
+    int n, e;
+    cout << "Enter number of vertices and edges: ";
+    cin >> n >> e;
+
+    vector<int> graph[n];
+    vector<bool> visited(n, false);
+
+    cout << "Enter edges:\n";
+    for (int i = 0; i < e; i++) {
+        int u, v;
+        cin >> u >> v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);   // remove this line for directed graph
+    }
+
+    int start;
+    cout << "Enter starting vertex: ";
+    cin >> start;
+
+    cout << "DFS Traversal: ";
+    dfs(start, graph, visited);
+
+    return 0;
+}
+</div>
+
+<br>
+
+<div>
+    #include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+int n;
+int cost[10][10];
+bool visited[10];
+int answer = INT_MAX;
+
+void tsp(int city, int count, int totalCost) {
+    if (count == n && cost[city][0] > 0) {
+        answer = min(answer, totalCost + cost[city][0]);
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (!visited[i] && cost[city][i] > 0) {
+            visited[i] = true;
+            tsp(i, count + 1, totalCost + cost[city][i]);
+            visited[i] = false;
+        }
+    }
+}
+
+int main() {
+    cout << "Enter number of cities: ";
+    cin >> n;
+
+    cout << "Enter cost matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            cin >> cost[i][j];
+        }
+    }
+
+    visited[0] = true;   // start from city 0
+    tsp(0, 1, 0);
+
+    cout << "Minimum travelling cost = " << answer;
+
+    return 0;
+}
+</div>
+
+
+<br>
+
+<div>
+    #include <iostream>
+using namespace std;
+
+char board[3][3] = {
+    {'1','2','3'},
+    {'4','5','6'},
+    {'7','8','9'}
+};
+
+void printBoard() {
+    cout << endl;
+    for (int i = 0; i < 3; i++) {
+        cout << board[i][0] << " | " << board[i][1] << " | " << board[i][2] << endl;
+        if (i < 2) cout << "--|---|--" << endl;
+    }
+    cout << endl;
+}
+
+bool checkWin(char p) {
+    for (int i = 0; i < 3; i++) {
+        if (board[i][0] == p && board[i][1] == p && board[i][2] == p)
+            return true;
+        if (board[0][i] == p && board[1][i] == p && board[2][i] == p)
+            return true;
+    }
+
+    if (board[0][0] == p && board[1][1] == p && board[2][2] == p)
+        return true;
+
+    if (board[0][2] == p && board[1][1] == p && board[2][0] == p)
+        return true;
+
+    return false;
+}
+
+int main() {
+    char player = 'X';
+    int move, count = 0;
+
+    while (count < 9) {
+        printBoard();
+        cout << "Player " << player << ", enter position (1-9): ";
+        cin >> move;
+
+        int row = (move - 1) / 3;
+        int col = (move - 1) % 3;
+
+        if (move < 1 || move > 9 || board[row][col] == 'X' || board[row][col] == 'O') {
+            cout << "Invalid move. Try again.\n";
+            continue;
+        }
+
+        board[row][col] = player;
+        count++;
+
+        if (checkWin(player)) {
+            printBoard();
+            cout << "Player " << player << " wins!";
+            return 0;
+        }
+
+        if (player == 'X')
+            player = 'O';
+        else
+            player = 'X';
+    }
+
+    printBoard();
+    cout << "Game Draw!";
+
+    return 0;
+}
+</div>
+
+
+<br>
+
+<div>
+    #include <iostream>
+using namespace std;
+
+const int N = 9;
+
+void printGrid(int grid[N][N]) {
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << grid[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
+bool isSafe(int grid[N][N], int row, int col, int num) {
+    for (int i = 0; i < N; i++) {
+        if (grid[row][i] == num)
+            return false;
+    }
+
+    for (int i = 0; i < N; i++) {
+        if (grid[i][col] == num)
+            return false;
+    }
+
+    int startRow = row - row % 3;
+    int startCol = col - col % 3;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (grid[startRow + i][startCol + j] == num)
+                return false;
+        }
+    }
+
+    return true;
+}
+
+bool solveSudoku(int grid[N][N]) {
+    int row = -1, col = -1;
+    bool emptyFound = false;
+
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            if (grid[i][j] == 0) {
+                row = i;
+                col = j;
+                emptyFound = true;
+                break;
+            }
+        }
+        if (emptyFound)
+            break;
+    }
+
+    if (!emptyFound)
+        return true;
+
+    for (int num = 1; num <= 9; num++) {
+        if (isSafe(grid, row, col, num)) {
+            grid[row][col] = num;
+
+            if (solveSudoku(grid))
+                return true;
+
+            grid[row][col] = 0;
+        }
+    }
+
+    return false;
+}
+
+int main() {
+    int grid[N][N] = {
+        {3,0,6,5,0,8,4,0,0},
+        {5,2,0,0,0,0,0,0,0},
+        {0,8,7,0,0,0,0,3,1},
+        {0,0,3,0,1,0,0,8,0},
+        {9,0,0,8,6,3,0,0,5},
+        {0,5,0,0,9,0,6,0,0},
+        {1,3,0,0,0,0,2,5,0},
+        {0,0,0,0,0,0,0,7,4},
+        {0,0,5,2,0,6,3,0,0}
+    };
+
+    cout << "Sudoku before solving:\n";
+    printGrid(grid);
+
+    if (solveSudoku(grid)) {
+        cout << "\nSolved Sudoku:\n";
+        printGrid(grid);
+    } else {
+        cout << "No solution exists";
+    }
+
+    return 0;
+}
+</div>
+</body>
+</html>
